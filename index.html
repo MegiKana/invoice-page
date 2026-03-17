@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Overview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #1f1f1f;
+      background:
+        linear-gradient(to bottom, #ffffff 0%, #f7fffc 52%, #35c7a3 100%);
+      padding: 40px 28px 60px;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .title {
+      font-size: 54px;
+      font-weight: 300;
+      color: #39b99a;
+      margin: 0 0 40px 0;
+      letter-spacing: 0.3px;
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 600;
+      color: #39b99a;
+      margin: 0 0 18px 0;
+    }
+
+    .line {
+      font-size: 24px;
+      font-weight: 500;
+      color: #2f2f2f;
+      margin: 0 0 14px 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .label {
+      color: #39b99a;
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 28px 20px 40px;
+      }
+
+      .title {
+        font-size: 40px;
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .line {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="title">Document Overview</h1>
+
+    <div class="section">
+      <div class="section-title">Document</div>
+      <p class="line"><span class="label">Number:</span> <span id="document_number">-</span></p>
+      <p class="line"><span class="label">Date:</span> <span id="date">-</span></p>
+      <p class="line"><span class="label">Amount:</span> <span id="amount">-</span></p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Customer</div>
+      <p class="line"><span class="label">Name:</span> <span id="customer_name">-</span></p>
+      <p class="line"><span class="label">Address:</span> <span id="customer_address">-</span></p>
+      <p class="line"><span class="label">Birth Date:</span> <span id="customer_birth_date">-</span></p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Location</div>
+      <p class="line"><span class="label">Latitude:</span> <span id="latitude">-</span></p>
+      <p class="line"><span class="label">Longitude:</span> <span id="longitude">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("document_number").textContent =
+      params.get("document_number") || "-";
+
+    document.getElementById("date").textContent =
+      params.get("date") || "-";
+
+    document.getElementById("amount").textContent =
+      params.get("amount") || "-";
+
+    document.getElementById("customer_name").textContent =
+      params.get("customer_name") || "-";
+
+    document.getElementById("customer_address").textContent =
+      params.get("customer_address") || "-";
+
+    document.getElementById("customer_birth_date").textContent =
+      params.get("customer_birth_date") || "-";
+
+    document.getElementById("latitude").textContent =
+      params.get("latitude") || "-";
+
+    document.getElementById("longitude").textContent =
+      params.get("longitude") || "-";
+  </script>
+</body>
+</html>
